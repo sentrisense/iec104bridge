@@ -626,11 +626,7 @@ async fn ensure_valid_unix_socket_message(
     peer: PeerCred,
     writer: &Arc<tokio::sync::Mutex<tokio::net::unix::OwnedWriteHalf>>,
 ) -> anyhow::Result<bool> {
-    if validate_unix_socket_message(message, peer, writer).await? {
-        return Ok(true);
-    }
-
-    Ok(false)
+    validate_unix_socket_message(message, peer, writer).await
 }
 
 fn payload_exceeds_limit(bytes: usize, max_line_bytes: usize) -> bool {
